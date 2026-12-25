@@ -68,7 +68,7 @@ function Breadcrumbs({ page }: { page: any }) {
 
 function Hero({ page }: { page: any }) {
   return (
-    <section className="relative overflow-hidden border-b border-border px-4 py-10 md:px-8 md:py-16">
+    <section className="relative overflow-hidden border-b border-border px-4 pb-10 pt-24 md:px-8 md:pb-16 md:pt-28">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary/60" />
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
       <div className="relative mx-auto max-w-5xl">

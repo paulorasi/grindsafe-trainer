@@ -12,7 +12,7 @@ export default function NotFound() {
         />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <div className="flex h-full items-center justify-center px-4 text-center">
+      <div className="flex h-full items-center justify-center px-4 pt-20 text-center md:pt-24">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">404</p>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-3">

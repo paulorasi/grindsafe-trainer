@@ -28,7 +28,7 @@ export default function Home() {
     <div className="h-full overflow-y-auto">
       <Seo page={page} />
 
-      <section className="relative overflow-hidden border-b border-border px-4 py-12 md:px-8 md:py-20">
+      <section className="relative overflow-hidden border-b border-border px-4 pb-12 pt-24 md:px-8 md:pb-20 md:pt-28">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary/60" />
         <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
         <div className="pointer-events-none absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />

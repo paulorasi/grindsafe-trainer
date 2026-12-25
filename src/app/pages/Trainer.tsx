@@ -1129,8 +1129,8 @@ export default function Trainer() {
   return (
     <>
     <Seo page={pages.trainer} />
-    <div className="h-full overflow-y-auto">
-    <div className="flex flex-col lg:flex-row gap-3 lg:gap-5 min-h-[calc(100dvh-4.25rem)] px-3 md:px-6 py-3 md:py-5">
+    <div className="h-full overflow-y-auto pt-[var(--nav-h)]">
+    <div className="flex flex-col lg:flex-row gap-3 lg:gap-5 min-h-[calc(100dvh-var(--nav-h))] px-3 md:px-6 py-3 md:py-5">
       <aside className="hidden lg:flex w-80 flex-shrink-0 flex-col gap-4 overflow-y-auto border-r border-border pr-4">
         {/* Mode toggle */}
         <div className="flex items-center gap-1 bg-secondary rounded-full p-0.5">

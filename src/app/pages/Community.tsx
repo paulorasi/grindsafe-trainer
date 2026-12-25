@@ -76,7 +76,7 @@ export default function Community() {
     <div className="h-full overflow-y-auto">
       <Seo page={page} />
 
-      <div className="relative overflow-hidden text-white px-4 md:px-8 min-h-[30vh] md:min-h-[40vh] flex items-center justify-center text-center">
+      <div className="relative overflow-hidden text-white px-4 md:px-8 min-h-[42vh] md:min-h-[48vh] flex items-center justify-center text-center pb-10 pt-24 md:pb-14 md:pt-28">
         <video
           autoPlay
           loop
@@ -87,7 +87,7 @@ export default function Community() {
           <source src="/hero-bg.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/60" />
-        <div className="relative z-10 py-6 md:py-10">
+        <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 md:mb-4 text-white">
             {page.h1}
           </h1>

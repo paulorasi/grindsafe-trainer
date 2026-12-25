@@ -412,8 +412,8 @@ export default function Lines() {
     <>
       <Seo page={pages.lines} />
 
-      <div className="h-full overflow-y-auto">
-      <div className="flex h-[calc(100dvh-4.25rem)] min-h-[500px]">
+      <div className="h-full overflow-y-auto pt-[var(--nav-h)]">
+      <div className="flex h-[calc(100dvh-var(--nav-h))] min-h-[500px]">
 
       {/* Mobile drawer trigger */}
       <Drawer open={sidebarOpen} onOpenChange={setSidebarOpen}>
