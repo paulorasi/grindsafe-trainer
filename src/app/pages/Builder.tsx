@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { FolderPlus, Plus, FolderOpen, BarChart3 } from "lucide-react";
 import Seo from "../components/Seo";
-import SeoArticle from "../components/SeoArticle";
+import ToolFooter from "../components/ToolFooter";
 import { pages } from "../seoContent";
 import { useTrainerContext } from "../TrainerContext";
 import { DEFAULT_ACTIONS, LEGACY_ACTIONS, COLOR_PRESETS } from "../constants";
@@ -248,7 +248,7 @@ export default function Builder() {
         </div>
       </div>
     </div>
-    <SeoArticle page={pages.charts} />
+    <ToolFooter page={pages.charts} />
     </div>
     </>
   );

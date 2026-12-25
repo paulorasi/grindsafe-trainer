@@ -8,21 +8,21 @@ const page = pages.home;
 
 const quickLinks = [
   {
-    to: "/charts/",
+    to: "/features/charts/",
     title: "Range Charts",
-    description: "Build custom preflop ranges on the 13×13 hand matrix.",
+    description: "Learn how the 13×13 hand matrix works and how to build custom preflop charts.",
     icon: Grid3X3,
   },
   {
-    to: "/trainer/",
+    to: "/features/trainer/",
     title: "Range Trainer",
-    description: "Drill your charts and track accuracy session by session.",
+    description: "See how drilling saved ranges turns charts into fast, reliable recall.",
     icon: BarChart3,
   },
   {
-    to: "/lines/",
+    to: "/features/lines/",
     title: "Line Trainer",
-    description: "Create multi-street scenarios and practice complete lines.",
+    description: "Explore multi-street scenario trees and how line drills work.",
     icon: GitBranch,
   },
 ];

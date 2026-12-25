@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useMemo, useEffect } from "react";
 import Seo from "../components/Seo";
-import SeoArticle from "../components/SeoArticle";
+import ToolFooter from "../components/ToolFooter";
 import { pages } from "../seoContent";
 import { Check, X, Square, Plus, FolderPlus, FolderOpen, GitBranch, Layout, Pencil, Edit, Trash2, StickyNote } from "lucide-react";
 import { toast } from "sonner";
@@ -2080,7 +2080,7 @@ export default function Trainer() {
         )}
       </div>
     </div>
-    <SeoArticle page={pages.trainer} />
+    <ToolFooter page={pages.trainer} />
     </div>
 
     <Dialog open={answerObservations !== null} onOpenChange={(open) => { if (!open) continueAfterObservation(); }}>

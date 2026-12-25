@@ -1,15 +1,44 @@
-import { useState } from "react";
-import { Outlet, NavLink } from "react-router";
+import { useState, useEffect, useRef } from "react";
+import { Link, Outlet, NavLink, useLocation } from "react-router";
 import { useTheme } from "next-themes";
-import { Download, Upload, Sun, Moon, Menu } from "lucide-react";
+import { Download, Upload, Sun, Moon, Menu, ChevronDown, ChevronRight } from "lucide-react";
 import logoSvg from "./imgs/logo.svg";
 import { useTrainerContext } from "./TrainerContext";
+import { featureMenu } from "./seoContent";
 import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle } from "./components/ui/drawer";
 
 export default function App() {
   const { theme, setTheme } = useTheme();
   const { ranges, drills, lineDrills, importRef, exportData, importData } = useTrainerContext();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [featuresOpen, setFeaturesOpen] = useState(false);
+  const featuresRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+  const featuresActive = location.pathname.startsWith("/features");
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (featuresRef.current && !featuresRef.current.contains(event.target as Node)) {
+        setFeaturesOpen(false);
+      }
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setFeaturesOpen(false);
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    setFeaturesOpen(false);
+  }, [location.pathname]);
+
+  const navClass = ({ isActive }: { isActive: boolean }) =>
+    `px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`;
 
   return (
     <div className="w-full h-dvh flex flex-col overflow-hidden overscroll-y-contain bg-background text-foreground" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -18,19 +47,68 @@ export default function App() {
           <img src={theme === "dark" ? "/grindsafe-logo-dark.svg" : (logoSvg as string)} alt="GrindSafe" className="h-[22px]" />
         </div>
 
-        <nav className="hidden lg:flex gap-1">
-                  {(["home", "community", "charts", "lines", "trainer"] as const).map((t) => (
-            <NavLink
-              key={t}
-              to={t === "home" ? "/" : `/${t}/`}
-              end={t === "home"}
-              className={({ isActive }) =>
-                `px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`
-              }
+        <nav className="hidden lg:flex items-center gap-1">
+          <NavLink to="/" end className={navClass}>Home</NavLink>
+
+          <div className="relative" ref={featuresRef}>
+            <button
+              type="button"
+              aria-expanded={featuresOpen}
+              aria-controls="features-menu"
+              onClick={() => setFeaturesOpen((open) => !open)}
+              className={`inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                featuresActive || featuresOpen
+                  ? "bg-secondary text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
-              {t === "home" ? "Home" : t === "community" ? "Community" : t === "charts" ? "Charts" : t === "trainer" ? "Trainer" : "Lines"}
-            </NavLink>
-          ))}
+              Features
+              <ChevronDown size={13} className={`transition-transform ${featuresOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+            </button>
+
+            {featuresOpen && (
+              <div
+                id="features-menu"
+                className="absolute left-0 top-full z-50 mt-2 w-[340px] rounded-xl border border-border bg-popover p-2 shadow-lg"
+              >
+                <Link
+                  to="/features/"
+                  onClick={() => setFeaturesOpen(false)}
+                  className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+                >
+                  Features overview
+                  <ChevronRight size={14} className="text-muted-foreground" aria-hidden="true" />
+                </Link>
+                <div className="my-1 h-px bg-border" />
+                {featureMenu.map((page) => (
+                  <div
+                    key={page.routePath}
+                    className="flex items-start gap-1 rounded-lg hover:bg-secondary transition-colors"
+                  >
+                    <Link
+                      to={page.routePath}
+                      onClick={() => setFeaturesOpen(false)}
+                      className="flex-1 min-w-0 px-3 py-2"
+                    >
+                      <span className="block text-sm font-medium text-foreground">{page.navLabel}</span>
+                      <span className="block text-[11px] leading-snug text-muted-foreground">
+                        {page.cta.description}
+                      </span>
+                    </Link>
+                    <Link
+                      to={page.cta.href}
+                      onClick={() => setFeaturesOpen(false)}
+                      className="mt-2 mr-2 rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:border-muted-foreground hover:text-foreground whitespace-nowrap transition-colors"
+                    >
+                      Open
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <NavLink to="/community/" className={navClass}>Community</NavLink>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
@@ -72,19 +150,56 @@ export default function App() {
               </DrawerHeader>
               <div className="px-4 pb-6 flex flex-col gap-3">
                 <nav className="flex flex-col gap-1">
-          {(["home", "community", "charts", "lines", "trainer"] as const).map((t) => (
-                    <NavLink
-                      key={t}
-                      to={t === "home" ? "/" : `/${t}/`}
-                      end
-                      onClick={() => setDrawerOpen(false)}
-                      className={({ isActive }) =>
-                        `px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
-                      }
-                    >
-                      {t === "home" ? "Home" : t === "community" ? "Community" : t === "charts" ? "Charts" : t === "trainer" ? "Trainer" : "Lines"}
-                    </NavLink>
-                  ))}
+                  <NavLink
+                    to="/"
+                    end
+                    onClick={() => setDrawerOpen(false)}
+                    className={({ isActive }) =>
+                      `px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
+                    }
+                  >
+                    Home
+                  </NavLink>
+                  <NavLink
+                    to="/features/"
+                    onClick={() => setDrawerOpen(false)}
+                    className={({ isActive }) =>
+                      `px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
+                    }
+                  >
+                    Features
+                  </NavLink>
+                  <div className="ml-4 mb-1 flex flex-col gap-0.5 border-l border-border pl-2">
+                    {featureMenu.map((page) => (
+                      <div key={page.routePath} className="flex items-center justify-between gap-2">
+                        <NavLink
+                          to={page.routePath}
+                          onClick={() => setDrawerOpen(false)}
+                          className={({ isActive }) =>
+                            `flex-1 px-3 py-2 rounded-lg text-sm transition-colors ${isActive ? "bg-secondary text-foreground font-medium" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
+                          }
+                        >
+                          {page.navLabel}
+                        </NavLink>
+                        <Link
+                          to={page.cta.href}
+                          onClick={() => setDrawerOpen(false)}
+                          className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:border-muted-foreground hover:text-foreground transition-colors"
+                        >
+                          Open
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                  <NavLink
+                    to="/community/"
+                    onClick={() => setDrawerOpen(false)}
+                    className={({ isActive }) =>
+                      `px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
+                    }
+                  >
+                    Community
+                  </NavLink>
                 </nav>
                 <div className="h-px bg-border my-1" />
                 <div className="flex items-center gap-3 px-1">

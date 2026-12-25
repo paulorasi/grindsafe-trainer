@@ -247,16 +247,26 @@ export const pages = {
     ],
   },
 
-  charts: {
-    routePath: "/charts/",
-    canonical: `${SITE_URL}/charts/`,
-    navLabel: "Charts",
-    title: "Free Poker Range Chart Builder & 13×13 Matrix | GrindSafe",
+  featureCharts: {
+    routePath: "/features/charts/",
+    canonical: `${SITE_URL}/features/charts/`,
+    navLabel: "Range Charts",
+    title: "Poker Range Chart Guide: Build Preflop Ranges | GrindSafe",
     description:
-      "Create custom preflop poker range charts with GrindSafe's free 13×13 hand matrix. Assign actions, customize colors, and export charts in seconds.",
-    h1: "Free Poker Range Chart Builder and 13×13 Hand Matrix",
+      "Learn how to build accurate preflop poker range charts. Understand the 13×13 hand matrix, assign actions and colors, and turn charts into drills.",
+    h1: "How to Build Preflop Poker Range Charts",
     intro:
       "The GrindSafe Charts page is an interactive preflop range builder built around the standard 13×13 starting-hand matrix. Assign actions to each hand, customize labels and colors, organize charts into folders, and export your ranges when you are ready to drill or share them. It is designed to make building accurate charts fast and visual, with no spreadsheet templates required.",
+    cta: {
+      label: "Open the Range Chart Builder",
+      href: "/charts/",
+      description: "Start building your own 13×13 preflop ranges for free.",
+    },
+    breadcrumbs: [
+      { name: "Home", href: "/" },
+      { name: "Features", href: "/features/" },
+      { name: "Range Charts", href: "/features/charts/" },
+    ],
     sections: [
       {
         id: "what-is",
@@ -357,16 +367,26 @@ export const pages = {
     ],
   },
 
-  lines: {
-    routePath: "/lines/",
-    canonical: `${SITE_URL}/lines/`,
-    navLabel: "Lines",
-    title: "Poker Line Trainer: Multi-Street Drill Builder | GrindSafe",
+  featureLines: {
+    routePath: "/features/lines/",
+    canonical: `${SITE_URL}/features/lines/`,
+    navLabel: "Line Trainer",
+    title: "Poker Line Trainer Guide & Multi-Street Drills | GrindSafe",
     description:
-      "Build poker scenario trees and practice multi-street lines with GrindSafe's free line trainer. Configure actions, bet sizes, runouts, and drills.",
-    h1: "Poker Line Trainer and Multi-Street Scenario Builder",
+      "Learn how to build and drill multi-street poker lines. Create scenario trees, configure actions, bet sizes, and runouts, then practice each line.",
+    h1: "How to Build and Drill Multi-Street Poker Lines",
     intro:
       "The Lines page lets you map complete poker hands as branching scenario trees and turn them into interactive line drills. Build preflop, flop, turn, and river branches, define hero and villain actions, add bet sizes, and include alternative runout cards. It is a visual way to study how a hand develops across streets instead of treating each decision in isolation.",
+    cta: {
+      label: "Open the Line Trainer",
+      href: "/lines/",
+      description: "Build scenario trees and turn them into interactive line drills.",
+    },
+    breadcrumbs: [
+      { name: "Home", href: "/" },
+      { name: "Features", href: "/features/" },
+      { name: "Line Trainer", href: "/features/lines/" },
+    ],
     sections: [
       {
         id: "what-is",
@@ -467,16 +487,26 @@ export const pages = {
     ],
   },
 
-  trainer: {
-    routePath: "/trainer/",
-    canonical: `${SITE_URL}/trainer/`,
-    navLabel: "Trainer",
-    title: "Free Poker Range Trainer: Preflop Drills & Stats | GrindSafe",
+  featureTrainer: {
+    routePath: "/features/trainer/",
+    canonical: `${SITE_URL}/features/trainer/`,
+    navLabel: "Range Trainer",
+    title: "Preflop Range Trainer Guide: Drills & Accuracy | GrindSafe",
     description:
-      "Practice preflop poker ranges with GrindSafe's free trainer. Run randomized range drills, review accuracy stats, and build faster decision-making.",
-    h1: "Free Poker Range Trainer with Interactive Drills",
+      "Learn how to use the GrindSafe range trainer to drill preflop ranges, review session accuracy, and build faster, more reliable poker decisions.",
+    h1: "How to Train Preflop Poker Ranges with Interactive Drills",
     intro:
       "The GrindSafe Trainer turns your saved range charts and line trees into practical study sessions. Create range drills to test preflop recall hand by hand, or create line drills to practice complete multi-street scenarios. Every session gives immediate feedback and tracks accuracy so you can focus on the spots that need the most work.",
+    cta: {
+      label: "Open the Range Trainer",
+      href: "/trainer/",
+      description: "Start a drill and track your accuracy as you study.",
+    },
+    breadcrumbs: [
+      { name: "Home", href: "/" },
+      { name: "Features", href: "/features/" },
+      { name: "Range Trainer", href: "/features/trainer/" },
+    ],
     sections: [
       {
         id: "range-drills",
@@ -577,14 +607,216 @@ export const pages = {
       },
     ],
   },
+
+  features: {
+    routePath: "/features/",
+    canonical: `${SITE_URL}/features/`,
+    navLabel: "Features",
+    title: "GrindSafe Features: Range Charts, Drills & Line Trainer",
+    description:
+      "Explore GrindSafe's free poker training features: build preflop range charts, drill ranges with accuracy tracking, and practice multi-street lines.",
+    h1: "Free Poker Training Features Built for Real Study",
+    intro:
+      "GrindSafe combines three connected study tools in one free browser workspace: a visual range chart builder, a randomized range trainer, and a multi-street line trainer. Each feature is designed to make a specific part of poker study faster and more practical, while sharing the same charts, line trees, and local data so your practice stays connected from preflop to river.",
+    cta: {
+      label: "Start Training Free",
+      href: "/trainer/",
+      description: "Open the trainer and begin a range or line drill.",
+    },
+    breadcrumbs: [
+      { name: "Home", href: "/" },
+      { name: "Features", href: "/features/" },
+    ],
+    featureLinks: [
+      {
+        label: "Range Charts",
+        href: "/features/charts/",
+        description: "Learn how to build and organize preflop range charts on the 13×13 hand matrix.",
+      },
+      {
+        label: "Range Trainer",
+        href: "/features/trainer/",
+        description: "Learn how to drill saved ranges, review feedback, and track accuracy over time.",
+      },
+      {
+        label: "Line Trainer",
+        href: "/features/lines/",
+        description: "Learn how to build multi-street scenario trees and practice complete poker lines.",
+      },
+    ],
+    sections: [
+      {
+        id: "overview",
+        title: "One workspace for every stage of preflop study",
+        paragraphs: [
+          "Most poker study routines jump between spreadsheets, hand matrices, and separate flashcard tools. GrindSafe brings the core steps together so you can define a strategy, test your recall, and practice how that strategy continues after the flop. Because all three features live in the same app, a chart you build in minutes can become a drill immediately, and a drill result can send you straight back to the chart to refine your understanding.",
+          "The tools are intentionally focused. GrindSafe does not try to be a solver or a hand-history database. Instead, it gives you a clear, fast environment for learning the ranges and lines you have decided to study. That makes it useful for players who are new to preflop theory as well as experienced players who want a lightweight way to review and reinforce their own charts.",
+        ],
+      },
+      {
+        id: "range-charts",
+        title: "Range charts: turn your strategy into a visual map",
+        paragraphs: [
+          "The Range Charts feature is a 13×13 hand matrix covering every starting hand. Choose an action, paint hands by clicking or dragging, and watch the range percentages update as you work. You can rename actions, choose color presets, add mixed-strategy actions, and organize saved ranges into folders by position, stack depth, or format.",
+          "A visual chart makes patterns much easier to remember than a list of hand classes. You can see at a glance how suited hands, offsuit hands, pairs, and connectors fit into a range. The builder also gives you a clean way to store and export your work, so you can revisit charts later, create variations, or share them with a study partner.",
+        ],
+      },
+      {
+        id: "range-trainer",
+        title: "Range drills: build fast, reliable recall",
+        paragraphs: [
+          "The Range Trainer connects directly to your saved charts. Create a drill, choose the range it should test, and start a session. GrindSafe presents one hand at a time and asks for the correct action. Each answer receives immediate feedback, and your running accuracy shows how well you are recalling the chart.",
+          "Drilling turns passive reading into active practice. Instead of simply looking at a chart and assuming you know it, you repeatedly retrieve each decision from memory. Short sessions are easy to fit into a busy day, and stored session history lets you see whether a drill is improving or whether a particular range needs another review.",
+        ],
+      },
+      {
+        id: "line-trainer",
+        title: "Line trainer: connect preflop decisions to later streets",
+        paragraphs: [
+          "The Line Trainer extends practice beyond one starting hand. Build a scenario tree with actions for the hero and villain across preflop, flop, turn, and river. Add bet sizes, include board cards, and branch into alternative runouts when you want to study how different cards change the plan.",
+          "You can then create a line drill tied to that tree and practice the sequence step by step. GrindSafe shows the board and villain actions as the hand develops, prompting you when it is time for the hero decision. This helps you practice complete lines rather than isolated answers and reveals where your preflop assumptions meet postflop choices.",
+        ],
+      },
+      {
+        id: "feedback",
+        title: "Feedback and session tracking that guide your study",
+        paragraphs: [
+          "Every session records total questions and correct answers, giving you an accuracy percentage for the active session and for past sessions. Drill lists show average accuracy so you can quickly spot which charts or lines deserve more attention. The trainer also stores a session history and visualizes progress over time.",
+          "Good feedback answers a simple question: what should I study next? If a range drill is consistently strong, you can move on to a related position or add complexity. If a line drill is not sticking, return to the tree, simplify the branch, and practice again. GrindSafe gives you the signal without forcing a rigid curriculum.",
+        ],
+      },
+      {
+        id: "privacy",
+        title: "Free, private, and open source",
+        paragraphs: [
+          "All three features are free and unlimited. There is no account to create, no subscription tier, and no feature locked behind a paywall. Your ranges, drills, line trees, folders, and session history are stored in your browser's localStorage, so your strategy notes remain private on your device.",
+          "Because browser storage can be cleared, GrindSafe includes Export and Import. Download a JSON backup after an important study session and restore it later or move it to another browser. The project is open source under the MIT license, which means the poker community can inspect the code, suggest improvements, and help make the tools better for everyone.",
+        ],
+      },
+      {
+        id: "workflow",
+        title: "How the features work together",
+        paragraphs: [
+          "The strongest way to use GrindSafe is as a loop between building, drilling, and reviewing. Each feature has a clear role in that loop, and the files you create in one tool are available to the others.",
+        ],
+        bullets: [
+          "Use Range Charts to define the exact hands and actions for a spot",
+          "Use Range Trainer to test whether you can recall that chart quickly",
+          "Use Line Trainer to practice how the range continues across streets",
+          "Review accuracy and session history to find weak spots",
+          "Return to the chart or line tree to simplify and clarify difficult decisions",
+          "Export a JSON backup to preserve your work or share it with a study partner",
+        ],
+      },
+      {
+        id: "get-started",
+        title: "Start with one chart and one drill",
+        paragraphs: [
+          "You do not need a large library to benefit from the features. Begin with a single common spot such as a button open or a big blind defend. Build the chart, make a drill from it, and run one short session. When the basic actions feel comfortable, add another position or move to a simple line drill with one flop decision.",
+          "The feature guides explain each tool in detail and walk through practical workflows. Open the relevant guide when you want to learn the feature, then use the CTA on that page to jump straight into the tool and start working.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What features does GrindSafe include?",
+        a: "GrindSafe includes a visual preflop range chart builder, a randomized range trainer, and a multi-street line trainer. All three are free and work together in the same browser app.",
+      },
+      {
+        q: "Are the three tools connected?",
+        a: "Yes. Range drills are created from saved range charts, and line drills are created from saved line trees. They share the same local data and export file.",
+      },
+      {
+        q: "Do I need to pay for any feature?",
+        a: "No. Every feature is free with unlimited charts, drills, line trees, and drill sessions. There are no ads or subscription tiers.",
+      },
+      {
+        q: "Which feature should I start with?",
+        a: "Start with Range Charts to build one basic preflop range, then use Range Trainer to drill it. Add the Line Trainer when you want to practice how a hand continues across streets.",
+      },
+      {
+        q: "Can I use the features on mobile?",
+        a: "Yes. The app is responsive and includes mobile drawers for the chart builder, trainer, and line tools.",
+      },
+      {
+        q: "Where is my data stored?",
+        a: "Ranges, drills, line trees, folders, and session history are stored locally in your browser's localStorage. Export a JSON backup regularly if you want to protect your work.",
+      },
+      {
+        q: "Is GrindSafe open source?",
+        a: "Yes. GrindSafe is open source under the MIT license, with the source code available on GitHub for anyone to inspect and contribute to.",
+      },
+    ],
+  },
+
+  charts: {
+    routePath: "/charts/",
+    canonical: `${SITE_URL}/charts/`,
+    navLabel: "Charts",
+    title: "Online Poker Range Chart Builder | GrindSafe Charts",
+    description:
+      "Open the free GrindSafe range chart builder. Paint preflop hands on the 13×13 matrix, customize actions, and save or export your charts.",
+    h1: "Range Chart Builder",
+    intro: "Build and customize preflop range charts on the interactive 13×13 hand matrix.",
+    sections: [],
+    faqs: [],
+    guideLink: {
+      label: "Read the range chart guide",
+      to: "/features/charts/",
+    },
+  },
+
+  lines: {
+    routePath: "/lines/",
+    canonical: `${SITE_URL}/lines/`,
+    navLabel: "Lines",
+    title: "Online Poker Line Trainer & Scenario Builder | GrindSafe",
+    description:
+      "Open the free GrindSafe line trainer. Build poker scenario trees, configure streets and actions, and practice multi-street lines.",
+    h1: "Line Trainer",
+    intro: "Build scenario trees and practice multi-street poker lines step by step.",
+    sections: [],
+    faqs: [],
+    guideLink: {
+      label: "Read the line trainer guide",
+      to: "/features/lines/",
+    },
+  },
+
+  trainer: {
+    routePath: "/trainer/",
+    canonical: `${SITE_URL}/trainer/`,
+    navLabel: "Trainer",
+    title: "Online Poker Range Drill Trainer | GrindSafe Trainer",
+    description:
+      "Open the free GrindSafe poker trainer. Practice preflop range drills, get immediate feedback, and track session accuracy.",
+    h1: "Range Drill Trainer",
+    intro: "Practice preflop ranges with randomized drills and live accuracy tracking.",
+    sections: [],
+    faqs: [],
+    guideLink: {
+      label: "Read the range trainer guide",
+      to: "/features/trainer/",
+    },
+  },
 };
 
 export const pageList = [
   pages.home,
+  pages.features,
+  pages.featureCharts,
+  pages.featureTrainer,
+  pages.featureLines,
   pages.community,
   pages.charts,
   pages.lines,
   pages.trainer,
+];
+
+export const featureMenu = [
+  pages.featureCharts,
+  pages.featureTrainer,
+  pages.featureLines,
 ];
 
 export function buildStructuredData(page) {
@@ -631,6 +863,19 @@ export function buildStructuredData(page) {
           "@type": "Answer",
           text: faq.a,
         },
+      })),
+    });
+  }
+
+  if (page.breadcrumbs && page.breadcrumbs.length > 0) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${page.canonical}#breadcrumbs`,
+      itemListElement: page.breadcrumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: `${SITE_URL}${crumb.href}`,
       })),
     });
   }

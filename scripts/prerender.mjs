@@ -103,6 +103,29 @@ function renderFallback(page) {
         </section>`
       : "";
 
+  const cta = page.cta
+    ? `<p class="seo-fallback-cta"><a href="${escapeHtml(page.cta.href)}"><strong>${escapeHtml(page.cta.label)}</strong></a>${page.cta.description ? ` — ${escapeHtml(page.cta.description)}` : ""}</p>`
+    : "";
+
+  const featureLinks =
+    page.featureLinks && page.featureLinks.length > 0
+      ? `<section id="feature-links">
+          <h2>Explore the features</h2>
+          <ul>
+            ${page.featureLinks
+              .map(
+                (item) =>
+                  `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a> — ${escapeHtml(item.description)}</li>`
+              )
+              .join("\n            ")}
+          </ul>
+        </section>`
+      : "";
+
+  const guideLink = page.guideLink
+    ? `<p class="seo-fallback-cta"><a href="${escapeHtml(page.guideLink.to)}">${escapeHtml(page.guideLink.label)}</a></p>`
+    : "";
+
   return `
       <div class="seo-fallback">
         <header class="seo-fallback-header">
@@ -115,8 +138,11 @@ function renderFallback(page) {
           <p class="seo-fallback-eyebrow">Free &amp; open-source preflop poker trainer</p>
           <h1>${escapeHtml(page.h1)}</h1>
           <p class="seo-fallback-intro">${escapeHtml(page.intro)}</p>
+          ${cta}
+          ${featureLinks}
           ${sections}
           ${faqs}
+          ${guideLink}
         </main>
         <footer class="seo-fallback-footer">
           <p>GrindSafe is a free, open-source poker range trainer. <a href="https://github.com/grindsafes/preflop-trainer">View source on GitHub</a>.</p>

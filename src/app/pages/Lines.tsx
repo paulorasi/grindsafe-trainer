@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from "react";
 import { useTheme } from "next-themes";
 import Seo from "../components/Seo";
-import SeoArticle from "../components/SeoArticle";
+import ToolFooter from "../components/ToolFooter";
 import { pages } from "../seoContent";
 import {
   ReactFlow,
@@ -531,7 +531,7 @@ export default function Lines() {
         </main>
       </div>
       </div>
-      <SeoArticle page={pages.lines} />
+      <ToolFooter page={pages.lines} />
       </div>
     </>
   );
