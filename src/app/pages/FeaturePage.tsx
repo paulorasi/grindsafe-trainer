@@ -8,7 +8,7 @@ export default function FeaturePage({ page }: { page: any }) {
   const related = featureMenu.filter((item) => item.routePath !== page.routePath);
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto">
+    <div className="h-full overflow-y-auto">
       <Seo page={page} />
 
       <section className="relative overflow-hidden border-b border-border px-4 md:px-8 py-10 md:py-16">
@@ -34,20 +34,22 @@ export default function FeaturePage({ page }: { page: any }) {
           <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
             {page.intro}
           </p>
-
-          {page.cta && (
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                to={page.cta.href}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-              >
-                {page.cta.label} <ArrowRight size={15} />
-              </Link>
-              <span className="text-xs text-muted-foreground">{page.cta.description}</span>
-            </div>
-          )}
         </div>
       </section>
+
+      {page.cta && (
+        <section className="border-b border-border bg-secondary/30 px-4 md:px-8 py-5">
+          <div className="mx-auto max-w-4xl flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted-foreground">{page.cta.description}</p>
+            <Link
+              to={page.cta.href}
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
+              {page.cta.label} <ArrowRight size={15} />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {page.featureLinks && page.featureLinks.length > 0 && (
         <section className="px-4 md:px-8 py-8 md:py-10 bg-background">
@@ -91,23 +93,6 @@ export default function FeaturePage({ page }: { page: any }) {
                 </Link>
               ))}
             </div>
-          </div>
-        </section>
-      )}
-
-      {page.cta && (
-        <section className="border-t border-border bg-secondary/30 px-4 md:px-8 py-8">
-          <div className="mx-auto max-w-4xl flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="text-lg font-semibold text-foreground">Ready to practice?</h2>
-              <p className="text-sm text-muted-foreground">{page.cta.description}</p>
-            </div>
-            <Link
-              to={page.cta.href}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-            >
-              {page.cta.label} <ArrowRight size={15} />
-            </Link>
           </div>
         </section>
       )}

@@ -73,7 +73,7 @@ export default function Community() {
   }, []);
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto">
+    <div className="h-full overflow-y-auto">
       <Seo page={page} />
 
       <div className="relative overflow-hidden text-white px-4 md:px-8 min-h-[30vh] md:min-h-[40vh] flex items-center justify-center text-center">

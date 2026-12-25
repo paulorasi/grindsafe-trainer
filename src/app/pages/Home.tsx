@@ -29,7 +29,7 @@ const quickLinks = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col h-full overflow-y-auto">
+    <div className="h-full overflow-y-auto">
       <Seo page={page} />
 
       <section className="relative overflow-hidden border-b border-border px-4 md:px-8 py-14 md:py-24">
