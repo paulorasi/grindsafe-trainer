@@ -6,6 +6,7 @@ import {
   SITE_NAME,
   OG_IMAGE,
   pageList,
+  featureMenu,
   buildStructuredData,
 } from "../src/app/seoContent.js";
 
@@ -70,7 +71,260 @@ function renderNav(currentPath) {
     .join("\n        ");
 }
 
+function renderFeatureFallback(page) {
+  const stats = page.stats
+    ? `<div class="seo-fallback-stats">
+          ${page.stats
+            .map(
+              (stat) =>
+                `<p><strong>${escapeHtml(stat.value)}</strong> ${escapeHtml(stat.label)}</p>`
+            )
+            .join("\n          ")}
+        </div>`
+    : "";
+
+  const cta = page.cta
+    ? `<p class="seo-fallback-cta"><a href="${escapeHtml(page.cta.href)}"><strong>${escapeHtml(page.cta.label)}</strong></a>${page.cta.description ? ` — ${escapeHtml(page.cta.description)}` : ""}</p>`
+    : "";
+
+  const snapshot = page.snapshot
+    ? `<section id="overview">
+          <h2>${escapeHtml(page.snapshot.title)}</h2>
+          <p>${escapeHtml(page.snapshot.paragraph)}</p>
+          <p>${page.snapshot.chips.map((chip) => escapeHtml(chip)).join(" · ")}</p>
+          ${
+            page.visual
+              ? `<p><strong>${escapeHtml(page.visual.label)}</strong> — ${escapeHtml(page.visual.caption)}</p>`
+              : ""
+          }
+        </section>`
+    : "";
+
+  const featureCards =
+    page.featureLinks && page.featureLinks.length > 0
+      ? `<section id="feature-links">
+          <h2>Explore the features</h2>
+          <ul>
+            ${page.featureLinks
+              .map(
+                (item) =>
+                  `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a> — ${escapeHtml(item.description)}${
+                    item.toolHref
+                      ? ` <a href="${escapeHtml(item.toolHref)}">${escapeHtml(item.toolLabel)}</a>`
+                      : ""
+                  }</li>`
+              )
+              .join("\n            ")}
+          </ul>
+        </section>`
+      : "";
+
+  const steps = page.steps
+    ? `<section id="how-it-works">
+          <h2>${escapeHtml(page.steps.title)}</h2>
+          <p>${escapeHtml(page.steps.subtitle)}</p>
+          <ol>
+            ${page.steps.items
+              .map(
+                (item) =>
+                  `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></li>`
+              )
+              .join("\n            ")}
+          </ol>
+        </section>`
+    : "";
+
+  const highlights = page.highlights
+    ? `<section id="highlights">
+          <h2>${escapeHtml(page.highlights.title)}</h2>
+          <p>${escapeHtml(page.highlights.subtitle)}</p>
+          <ul>
+            ${page.highlights.items
+              .map(
+                (item) =>
+                  `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></li>`
+              )
+              .join("\n            ")}
+          </ul>
+        </section>`
+    : "";
+
+  const workflow = page.workflow
+    ? `<section id="workflow">
+          <h2>${escapeHtml(page.workflow.title)}</h2>
+          <p>${escapeHtml(page.workflow.paragraph)}</p>
+          <ul>
+            ${page.workflow.bullets
+              .map((bullet) => `<li>${escapeHtml(bullet)}</li>`)
+              .join("\n            ")}
+          </ul>
+        </section>`
+    : "";
+
+  const faqs =
+    page.faqs && page.faqs.length > 0
+      ? `<section id="faq">
+          <h2>Frequently asked questions</h2>
+          ${page.faqs
+            .map(
+              (faq) =>
+                `<div><h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p></div>`
+            )
+            .join("\n          ")}
+        </section>`
+      : "";
+
+  const related = !page.isFeatureHub
+    ? `<section id="related-features">
+          <h2>Explore the other features</h2>
+          <ul>
+            ${featureMenu
+              .filter((item) => item.routePath !== page.routePath)
+              .map(
+                (item) =>
+                  `<li><a href="${escapeHtml(item.routePath)}">${escapeHtml(item.navLabel)}</a> — ${escapeHtml(item.cardDescription || item.description)}</li>`
+              )
+              .join("\n            ")}
+          </ul>
+        </section>`
+    : "";
+
+  return `
+      <div class="seo-fallback">
+        <header class="seo-fallback-header">
+          <a class="seo-fallback-brand" href="/">GrindSafe</a>
+          <nav class="seo-fallback-nav" aria-label="Primary">
+            ${renderNav(page.routePath)}
+          </nav>
+        </header>
+        <main class="seo-fallback-main">
+          <p class="seo-fallback-eyebrow">${escapeHtml(page.eyebrow || "Free & open-source preflop poker trainer")}</p>
+          <h1>${escapeHtml(page.h1)}</h1>
+          <p class="seo-fallback-intro">${escapeHtml(page.intro)}</p>
+          ${stats}
+          ${cta}
+          ${snapshot}
+          ${featureCards}
+          ${steps}
+          ${highlights}
+          ${workflow}
+          ${faqs}
+          ${related}
+        </main>
+        <footer class="seo-fallback-footer">
+          <p>GrindSafe is a free, open-source poker range trainer. <a href="https://github.com/grindsafes/preflop-trainer">View source on GitHub</a>.</p>
+        </footer>
+      </div>
+    `;
+}
+
+function renderHomeFallback(page) {
+  const builtBy = page.builtBy
+    ? `<p class="seo-fallback-built-by"><a href="${escapeHtml(page.builtBy.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(page.builtBy.prefix)} <img src="${escapeHtml(page.builtBy.image)}" alt="${escapeHtml(page.builtBy.name)}" width="22" height="22" referrerpolicy="no-referrer" /> ${escapeHtml(page.builtBy.name)}</a></p>`
+    : "";
+
+  const trustPoints =
+    page.trustPoints && page.trustPoints.length > 0
+      ? `<ul class="seo-fallback-trust">${page.trustPoints
+          .map((point) => `<li>${escapeHtml(point)}</li>`)
+          .join("")}</ul>`
+      : "";
+
+  const ctas = `<p class="seo-fallback-cta"><a href="/trainer/"><strong>Start Training</strong></a> or <a href="/charts/">Build a Range Chart</a></p>`;
+
+  const featureOverview =
+    page.featureLinks && page.featureLinks.length > 0
+      ? `<section id="feature-overview">
+          <p>${escapeHtml(page.featureOverview.kicker)}</p>
+          <h2>${escapeHtml(page.featureOverview.title)}</h2>
+          <p>${escapeHtml(page.featureOverview.subtitle)}</p>
+          <ul>
+            ${page.featureLinks
+              .map(
+                (item) =>
+                  `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a> — ${escapeHtml(item.description)}${
+                    item.tags && item.tags.length > 0
+                      ? ` (${item.tags.map((tag) => escapeHtml(tag)).join(", ")})`
+                      : ""
+                  } <a href="${escapeHtml(item.toolHref)}">${escapeHtml(item.toolLabel)}</a></li>`
+              )
+              .join("\n            ")}
+          </ul>
+          <p><a href="${escapeHtml(page.featureOverview.allHref)}">${escapeHtml(page.featureOverview.allLabel)}</a></p>
+        </section>`
+      : "";
+
+  const steps = page.steps
+    ? `<section id="how-it-works">
+          <h2>${escapeHtml(page.steps.title)}</h2>
+          <p>${escapeHtml(page.steps.subtitle)}</p>
+          <ol>
+            ${page.steps.items
+              .map(
+                (item) =>
+                  `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></li>`
+              )
+              .join("\n            ")}
+          </ol>
+        </section>`
+    : "";
+
+  const workflow = page.workflow
+    ? `<section id="workflow">
+          <h2>${escapeHtml(page.workflow.title)}</h2>
+          <p>${escapeHtml(page.workflow.paragraph)}</p>
+          <ul>
+            ${page.workflow.bullets
+              .map((bullet) => `<li>${escapeHtml(bullet)}</li>`)
+              .join("\n            ")}
+          </ul>
+        </section>`
+    : "";
+
+  const faqs =
+    page.faqs && page.faqs.length > 0
+      ? `<section id="faq">
+          <h2>Frequently asked questions</h2>
+          ${page.faqs
+            .map(
+              (faq) =>
+                `<div><h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p></div>`
+            )
+            .join("\n          ")}
+        </section>`
+      : "";
+
+  return `
+      <div class="seo-fallback">
+        <header class="seo-fallback-header">
+          <a class="seo-fallback-brand" href="/">GrindSafe</a>
+          <nav class="seo-fallback-nav" aria-label="Primary">
+            ${renderNav(page.routePath)}
+          </nav>
+        </header>
+        <main class="seo-fallback-main">
+          ${builtBy}
+          <p class="seo-fallback-eyebrow">Free &amp; open-source preflop poker trainer</p>
+          <h1>${escapeHtml(page.h1)}</h1>
+          <p class="seo-fallback-intro">${escapeHtml(page.intro)}</p>
+          ${trustPoints}
+          ${ctas}
+          ${featureOverview}
+          ${steps}
+          ${workflow}
+          ${faqs}
+        </main>
+        <footer class="seo-fallback-footer">
+          <p>GrindSafe is a free, open-source poker range trainer. <a href="https://github.com/grindsafes/preflop-trainer">View source on GitHub</a>.</p>
+        </footer>
+      </div>
+    `;
+}
+
 function renderFallback(page) {
+  if (page.homeLanding) return renderHomeFallback(page);
+  if (page.featureLanding) return renderFeatureFallback(page);
+
   const sections = page.sections
     .map((section) => {
       const paragraphs = (section.paragraphs ?? [])

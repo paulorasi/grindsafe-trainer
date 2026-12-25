@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, Outlet, NavLink, useLocation } from "react-router";
 import { useTheme } from "next-themes";
-import { Download, Upload, Sun, Moon, Menu, ChevronDown, ChevronRight } from "lucide-react";
+import { Download, Upload, Sun, Moon, Menu, ChevronDown } from "lucide-react";
 import logoSvg from "./imgs/logo.svg";
 import { useTrainerContext } from "./TrainerContext";
 import { featureMenu } from "./seoContent";
@@ -71,15 +71,6 @@ export default function App() {
                 id="features-menu"
                 className="absolute left-0 top-full z-50 mt-2 w-[340px] rounded-xl border border-border bg-popover p-2 shadow-lg"
               >
-                <Link
-                  to="/features/"
-                  onClick={() => setFeaturesOpen(false)}
-                  className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
-                >
-                  Features overview
-                  <ChevronRight size={14} className="text-muted-foreground" aria-hidden="true" />
-                </Link>
-                <div className="my-1 h-px bg-border" />
                 {featureMenu.map((page) => (
                   <div
                     key={page.routePath}
@@ -160,15 +151,9 @@ export default function App() {
                   >
                     Home
                   </NavLink>
-                  <NavLink
-                    to="/features/"
-                    onClick={() => setDrawerOpen(false)}
-                    className={({ isActive }) =>
-                      `px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
-                    }
-                  >
+                  <div className="px-4 pt-2.5 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Features
-                  </NavLink>
+                  </div>
                   <div className="ml-4 mb-1 flex flex-col gap-0.5 border-l border-border pl-2">
                     {featureMenu.map((page) => (
                       <div key={page.routePath} className="flex items-center justify-between gap-2">
