@@ -73,9 +73,11 @@ export default function Builder() {
     <>
     <Seo page={pages.charts} />
     <div className="h-full overflow-y-auto pt-[var(--nav-h)]">
-    <div className="flex flex-col lg:flex-row gap-3 lg:gap-5 min-h-[calc(100dvh-var(--nav-h))] px-3 md:px-6 py-3 md:py-5">
+    <div className="px-4 md:px-8">
+    <div className="mx-auto flex min-h-[calc(100dvh-var(--nav-h))] w-full max-w-5xl flex-col py-4 md:py-6">
+    <div className="flex flex-1 flex-col gap-4 lg:flex-row lg:gap-6">
 
-      <aside className="hidden lg:flex w-80 flex-shrink-0 flex-col gap-4 overflow-y-auto border-r border-border pr-4">
+      <aside className="hidden lg:flex w-56 xl:w-64 flex-shrink-0 flex-col gap-4 overflow-y-auto border-r border-border pr-4">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Ranges</span>
@@ -113,7 +115,7 @@ export default function Builder() {
         </div>
       </aside>
 
-      <div className="flex-1 flex flex-col gap-3 lg:gap-4 min-w-0">
+      <div className="flex-1 flex flex-col gap-4 lg:gap-5 min-h-0 min-w-0">
         <div className="flex items-center gap-2 lg:hidden">
           <Drawer open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <DrawerTrigger asChild>
@@ -247,6 +249,8 @@ export default function Builder() {
           </Drawer>
         </div>
       </div>
+    </div>
+    </div>
     </div>
     <ToolFooter page={pages.charts} />
     </div>

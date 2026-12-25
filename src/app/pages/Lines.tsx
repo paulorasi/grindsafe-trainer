@@ -413,12 +413,13 @@ export default function Lines() {
       <Seo page={pages.lines} />
 
       <div className="h-full overflow-y-auto pt-[var(--nav-h)]">
-      <div className="flex h-[calc(100dvh-var(--nav-h))] min-h-[500px]">
+      <div className="px-4 pb-4 pt-4 md:px-8 md:pb-6 md:pt-6">
+      <div className="mx-auto flex h-[calc(100dvh-var(--nav-h)-2rem)] min-h-[500px] w-full max-w-5xl overflow-hidden rounded-xl border border-border bg-background md:h-[calc(100dvh-var(--nav-h)-3rem)]">
 
       {/* Mobile drawer trigger */}
       <Drawer open={sidebarOpen} onOpenChange={setSidebarOpen}>
         <DrawerTrigger asChild>
-          <button className="lg:hidden fixed bottom-4 left-4 z-10 flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border bg-background text-muted-foreground hover:text-foreground transition-colors shadow-md">
+          <button className="lg:hidden fixed bottom-4 left-4 z-10 flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border bg-background text-muted-foreground hover:text-foreground transition-colors shadow-md md:bottom-6 md:left-8">
             <GitBranch size={14} /> Lines
           </button>
         </DrawerTrigger>
@@ -458,9 +459,7 @@ export default function Lines() {
         </DrawerContent>
       </Drawer>
 
-      <div className="flex h-full">
-        {/* Desktop sidebar */}
-        <aside className="hidden lg:flex flex-col w-80 flex-shrink-0 border-r border-border bg-background overflow-y-auto">
+      <aside className="hidden lg:flex flex-col w-56 xl:w-64 flex-shrink-0 border-r border-border bg-secondary/20 overflow-y-auto">
           <SidebarContent
             lineTrees={lineTrees}
             lineFolders={lineFolders}
@@ -490,7 +489,7 @@ export default function Lines() {
         </aside>
 
         {/* React Flow canvas */}
-        <main className="flex-1 h-full" ref={reactFlowRef}>
+        <main className="flex-1 min-w-0 h-full" ref={reactFlowRef}>
           {selectedTree ? (
             <ReactFlow
               nodes={nodes}

@@ -1130,8 +1130,10 @@ export default function Trainer() {
     <>
     <Seo page={pages.trainer} />
     <div className="h-full overflow-y-auto pt-[var(--nav-h)]">
-    <div className="flex flex-col lg:flex-row gap-3 lg:gap-5 min-h-[calc(100dvh-var(--nav-h))] px-3 md:px-6 py-3 md:py-5">
-      <aside className="hidden lg:flex w-80 flex-shrink-0 flex-col gap-4 overflow-y-auto border-r border-border pr-4">
+    <div className="px-4 md:px-8">
+    <div className="mx-auto flex min-h-[calc(100dvh-var(--nav-h))] w-full max-w-5xl flex-col py-4 md:py-6">
+    <div className="flex flex-1 flex-col gap-4 lg:flex-row lg:gap-6">
+      <aside className="hidden lg:flex w-56 xl:w-64 flex-shrink-0 flex-col gap-4 overflow-y-auto border-r border-border pr-4">
         {/* Mode toggle */}
         <div className="flex items-center gap-1 bg-secondary rounded-full p-0.5">
           <button
@@ -1472,7 +1474,7 @@ export default function Trainer() {
         </Drawer>
       </div>
 
-      <div className="flex-1 overflow-y-auto min-w-0">
+      <div className="min-h-0 flex-1 overflow-y-auto min-w-0">
 
         {view === "drills" && (
           <div className="flex flex-col items-center justify-center h-full gap-6 text-center">
@@ -2079,6 +2081,8 @@ export default function Trainer() {
           )
         )}
       </div>
+    </div>
+    </div>
     </div>
     <ToolFooter page={pages.trainer} />
     </div>

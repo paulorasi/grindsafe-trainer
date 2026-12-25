@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useTheme } from "next-themes";
-import { Download, Upload, Sun, Moon, Menu, ChevronDown } from "lucide-react";
+import { Download, Upload, Sun, Moon, Menu, ChevronDown, GitBranch, Grid3X3, Target } from "lucide-react";
 import logoSvg from "../imgs/logo.svg";
 import { useTrainerContext } from "../TrainerContext";
 import { featureMenu } from "../seoContent";
 import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle } from "./ui/drawer";
+
+const featureIcons: Record<string, typeof Grid3X3> = {
+  "/features/charts/": Grid3X3,
+  "/features/trainer/": Target,
+  "/features/lines/": GitBranch,
+};
 
 export default function Navbar({ scrolled }: { scrolled: boolean }) {
   const { theme, setTheme } = useTheme();
@@ -13,19 +19,45 @@ export default function Navbar({ scrolled }: { scrolled: boolean }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const featuresRef = useRef<HTMLDivElement>(null);
+  const hoverCloseRef = useRef<number | null>(null);
+  const pointerTypeRef = useRef<string>("mouse");
   const location = useLocation();
   const featuresActive = location.pathname.startsWith("/features");
   const darkOverlay = !scrolled && location.pathname.replace(/\/+$/, "") === "/community";
   const logoSrc = darkOverlay || theme === "dark" ? "/grindsafe-logo-dark.svg" : (logoSvg as string);
 
+  const clearHoverClose = () => {
+    if (hoverCloseRef.current !== null) {
+      window.clearTimeout(hoverCloseRef.current);
+      hoverCloseRef.current = null;
+    }
+  };
+
+  const openFeatures = () => {
+    clearHoverClose();
+    setFeaturesOpen(true);
+  };
+
+  const closeFeaturesSoon = () => {
+    clearHoverClose();
+    hoverCloseRef.current = window.setTimeout(() => {
+      setFeaturesOpen(false);
+      hoverCloseRef.current = null;
+    }, 150);
+  };
+
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (featuresRef.current && !featuresRef.current.contains(event.target as Node)) {
+        clearHoverClose();
         setFeaturesOpen(false);
       }
     }
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setFeaturesOpen(false);
+      if (event.key === "Escape") {
+        clearHoverClose();
+        setFeaturesOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleKeyDown);
@@ -36,8 +68,13 @@ export default function Navbar({ scrolled }: { scrolled: boolean }) {
   }, []);
 
   useEffect(() => {
+    clearHoverClose();
     setFeaturesOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    return () => clearHoverClose();
+  }, []);
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
     `px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
@@ -86,12 +123,37 @@ export default function Navbar({ scrolled }: { scrolled: boolean }) {
         <nav className="pointer-events-auto hidden items-center gap-1 lg:flex">
           <NavLink to="/" end className={navClass}>Home</NavLink>
 
-          <div className="relative" ref={featuresRef}>
+          <div
+            className="relative"
+            ref={featuresRef}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") openFeatures();
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") closeFeaturesSoon();
+            }}
+            onBlur={(event) => {
+              if (!featuresRef.current?.contains(event.relatedTarget as Node | null)) {
+                clearHoverClose();
+                setFeaturesOpen(false);
+              }
+            }}
+          >
             <button
               type="button"
               aria-expanded={featuresOpen}
               aria-controls="features-menu"
-              onClick={() => setFeaturesOpen((open) => !open)}
+              onPointerDown={(event) => {
+                pointerTypeRef.current = event.pointerType || "mouse";
+              }}
+              onClick={(event) => {
+                if (event.detail === 0 || pointerTypeRef.current !== "mouse") {
+                  clearHoverClose();
+                  setFeaturesOpen((open) => !open);
+                } else {
+                  openFeatures();
+                }
+              }}
               className={featuresButtonClass}
             >
               Features
@@ -99,34 +161,30 @@ export default function Navbar({ scrolled }: { scrolled: boolean }) {
             </button>
 
             {featuresOpen && (
-              <div
-                id="features-menu"
-                className="absolute left-0 top-full z-50 mt-2 w-[340px] rounded-xl border border-border bg-popover p-2 shadow-lg"
-              >
-                {featureMenu.map((page) => (
-                  <div
-                    key={page.routePath}
-                    className="flex items-start gap-1 rounded-lg hover:bg-secondary transition-colors"
-                  >
-                    <Link
-                      to={page.routePath}
-                      onClick={() => setFeaturesOpen(false)}
-                      className="flex-1 min-w-0 px-3 py-2"
-                    >
-                      <span className="block text-sm font-medium text-foreground">{page.navLabel}</span>
-                      <span className="block text-[11px] leading-snug text-muted-foreground">
-                        {page.cta.description}
-                      </span>
-                    </Link>
-                    <Link
-                      to={page.cta.href}
-                      onClick={() => setFeaturesOpen(false)}
-                      className="mt-2 mr-2 rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:border-muted-foreground hover:text-foreground whitespace-nowrap transition-colors"
-                    >
-                      Open
-                    </Link>
-                  </div>
-                ))}
+              <div id="features-menu" className="absolute left-0 top-full z-50 pt-2">
+                <div className="w-[340px] rounded-xl border border-border bg-popover p-2 shadow-lg">
+                  {featureMenu.map((page) => {
+                    const Icon = featureIcons[page.routePath] ?? Grid3X3;
+                    return (
+                      <Link
+                        key={page.routePath}
+                        to={page.routePath}
+                        onClick={() => setFeaturesOpen(false)}
+                        className="flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-secondary"
+                      >
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                          <Icon size={15} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium text-foreground">{page.navLabel}</span>
+                          <span className="block text-[11px] leading-snug text-muted-foreground">
+                            {page.cta.description}
+                          </span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
@@ -183,26 +241,24 @@ export default function Navbar({ scrolled }: { scrolled: boolean }) {
                     Features
                   </div>
                   <div className="ml-4 mb-1 flex flex-col gap-0.5 border-l border-border pl-2">
-                    {featureMenu.map((page) => (
-                      <div key={page.routePath} className="flex items-center justify-between gap-2">
+                    {featureMenu.map((page) => {
+                      const Icon = featureIcons[page.routePath] ?? Grid3X3;
+                      return (
                         <NavLink
+                          key={page.routePath}
                           to={page.routePath}
                           onClick={() => setDrawerOpen(false)}
                           className={({ isActive }) =>
-                            `flex-1 px-3 py-2 rounded-lg text-sm transition-colors ${isActive ? "bg-secondary text-foreground font-medium" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
+                            `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${isActive ? "bg-secondary text-foreground font-medium" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
                           }
                         >
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                            <Icon size={14} aria-hidden="true" />
+                          </span>
                           {page.navLabel}
                         </NavLink>
-                        <Link
-                          to={page.cta.href}
-                          onClick={() => setDrawerOpen(false)}
-                          className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:border-muted-foreground hover:text-foreground transition-colors"
-                        >
-                          Open
-                        </Link>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                   <NavLink
                     to="/community/"
