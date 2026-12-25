@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Outlet, NavLink } from "react-router";
-import { Helmet } from "react-helmet-async";
 import { useTheme } from "next-themes";
 import { Download, Upload, Sun, Moon, Menu } from "lucide-react";
 import logoSvg from "./imgs/logo.svg";
@@ -13,14 +12,6 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <>
-    <Helmet>
-      <title>GrindSafe</title>
-      <meta name="description" content="Enhance your poker skills with a customizable trainer that allows users to create action ranges and practice with tailored training sessions." />
-      <meta property="og:title" content="GrindSafe" />
-      <meta property="og:description" content="Enhance your poker skills with a customizable trainer that allows users to create action ranges and practice with tailored training sessions." />
-      <meta property="og:url" content="https://trainer.grindsafe.app" />
-    </Helmet>
     <div className="w-full h-dvh flex flex-col overflow-hidden overscroll-y-contain bg-background text-foreground" style={{ fontFamily: "'Inter', sans-serif" }}>
       <header className="flex-shrink-0 border-b border-border px-3 md:px-6 py-3 flex items-center gap-2 md:gap-6">
         <div className="flex items-center gap-2.5">
@@ -28,15 +19,16 @@ export default function App() {
         </div>
 
         <nav className="hidden lg:flex gap-1">
-                  {(["community", "charts", "lines", "trainer"] as const).map((t) => (
+                  {(["home", "community", "charts", "lines", "trainer"] as const).map((t) => (
             <NavLink
               key={t}
-              to={`/${t}`}
+              to={t === "home" ? "/" : `/${t}/`}
+              end={t === "home"}
               className={({ isActive }) =>
                 `px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground"}`
               }
             >
-              {t === "community" ? "Community" : t === "charts" ? "Charts" : t === "trainer" ? "Trainer" : "Lines"}
+              {t === "home" ? "Home" : t === "community" ? "Community" : t === "charts" ? "Charts" : t === "trainer" ? "Trainer" : "Lines"}
             </NavLink>
           ))}
         </nav>
@@ -80,17 +72,17 @@ export default function App() {
               </DrawerHeader>
               <div className="px-4 pb-6 flex flex-col gap-3">
                 <nav className="flex flex-col gap-1">
-          {(["community", "charts", "lines", "trainer"] as const).map((t) => (
+          {(["home", "community", "charts", "lines", "trainer"] as const).map((t) => (
                     <NavLink
                       key={t}
-                      to={`/${t}`}
+                      to={t === "home" ? "/" : `/${t}/`}
                       end
                       onClick={() => setDrawerOpen(false)}
                       className={({ isActive }) =>
                         `px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`
                       }
                     >
-                      {t === "community" ? "Community" : t === "charts" ? "Charts" : t === "trainer" ? "Trainer" : "Lines"}
+                      {t === "home" ? "Home" : t === "community" ? "Community" : t === "charts" ? "Charts" : t === "trainer" ? "Trainer" : "Lines"}
                     </NavLink>
                   ))}
                 </nav>
@@ -116,6 +108,5 @@ export default function App() {
         <Outlet />
       </main>
     </div>
-    </>
   );
 }

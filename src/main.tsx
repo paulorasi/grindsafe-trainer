@@ -1,11 +1,13 @@
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router";
 import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "next-themes";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { TrainerProvider } from "./app/TrainerContext";
 import App from "./app/App";
+import Home from "./app/pages/Home";
+import NotFound from "./app/pages/NotFound";
 import Community from "./app/pages/Community";
 import Builder from "./app/pages/Builder";
 import Trainer from "./app/pages/Trainer";
@@ -21,11 +23,13 @@ createRoot(document.getElementById("root")!).render(
         <BrowserRouter>
           <Routes>
             <Route element={<App />}>
-              <Route index element={<Navigate to="/community" replace />} />
+              <Route index element={<Home />} />
+              <Route path="home" element={<Home />} />
               <Route path="community" element={<Community />} />
               <Route path="charts" element={<Builder />} />
               <Route path="lines" element={<Lines />} />
               <Route path="trainer" element={<Trainer />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
         </BrowserRouter>

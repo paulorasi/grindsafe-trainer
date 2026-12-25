@@ -1,6 +1,8 @@
 import { useState, useCallback, useRef, useEffect, useMemo } from "react";
-import { Helmet } from "react-helmet-async";
 import { useTheme } from "next-themes";
+import Seo from "../components/Seo";
+import SeoArticle from "../components/SeoArticle";
+import { pages } from "../seoContent";
 import {
   ReactFlow,
   MiniMap,
@@ -408,13 +410,10 @@ export default function Lines() {
 
   return (
     <>
-      <Helmet>
-        <title>Lines</title>
-        <meta name="description" content="Build and visualize poker line trees with an interactive flowchart." />
-        <meta property="og:title" content="Lines" />
-        <meta property="og:description" content="Build and visualize poker line trees." />
-        <meta property="og:url" content="https://trainer.grindsafe.app/lines" />
-      </Helmet>
+      <Seo page={pages.lines} />
+
+      <div className="h-full overflow-y-auto">
+      <div className="flex h-[calc(100dvh-4.25rem)] min-h-[500px]">
 
       {/* Mobile drawer trigger */}
       <Drawer open={sidebarOpen} onOpenChange={setSidebarOpen}>
@@ -530,6 +529,9 @@ export default function Lines() {
             </div>
           )}
         </main>
+      </div>
+      </div>
+      <SeoArticle page={pages.lines} />
       </div>
     </>
   );

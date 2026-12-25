@@ -1,5 +1,7 @@
 import { useState, useRef, useCallback, useMemo, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import Seo from "../components/Seo";
+import SeoArticle from "../components/SeoArticle";
+import { pages } from "../seoContent";
 import { Check, X, Square, Plus, FolderPlus, FolderOpen, GitBranch, Layout, Pencil, Edit, Trash2, StickyNote } from "lucide-react";
 import { toast } from "sonner";
 import { useTrainerContext } from "../TrainerContext";
@@ -1126,14 +1128,9 @@ export default function Trainer() {
 
   return (
     <>
-    <Helmet>
-      <title>Trainer</title>
-      <meta name="description" content="Practice your preflop ranges with interactive drills. Track accuracy, review session history, and build muscle memory." />
-      <meta property="og:title" content="Trainer" />
-      <meta property="og:description" content="Practice your preflop ranges with interactive drills." />
-      <meta property="og:url" content="https://trainer.grindsafe.app/trainer" />
-    </Helmet>
-    <div className="flex flex-col lg:flex-row gap-3 lg:gap-5 h-full px-3 md:px-6 py-3 md:py-5">
+    <Seo page={pages.trainer} />
+    <div className="h-full overflow-y-auto">
+    <div className="flex flex-col lg:flex-row gap-3 lg:gap-5 min-h-[calc(100dvh-4.25rem)] px-3 md:px-6 py-3 md:py-5">
       <aside className="hidden lg:flex w-80 flex-shrink-0 flex-col gap-4 overflow-y-auto border-r border-border pr-4">
         {/* Mode toggle */}
         <div className="flex items-center gap-1 bg-secondary rounded-full p-0.5">
@@ -2082,6 +2079,8 @@ export default function Trainer() {
           )
         )}
       </div>
+    </div>
+    <SeoArticle page={pages.trainer} />
     </div>
 
     <Dialog open={answerObservations !== null} onOpenChange={(open) => { if (!open) continueAfterObservation(); }}>

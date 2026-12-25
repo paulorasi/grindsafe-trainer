@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
-import { Helmet } from "react-helmet-async";
 import { FolderPlus, Plus, FolderOpen, BarChart3 } from "lucide-react";
+import Seo from "../components/Seo";
+import SeoArticle from "../components/SeoArticle";
+import { pages } from "../seoContent";
 import { useTrainerContext } from "../TrainerContext";
 import { DEFAULT_ACTIONS, LEGACY_ACTIONS, COLOR_PRESETS } from "../constants";
 import { RangeGrid } from "../components/RangeGrid";
@@ -69,14 +71,9 @@ export default function Builder() {
 
   return (
     <>
-    <Helmet>
-      <title>Charts</title>
-      <meta name="description" content="Build custom preflop ranges with the interactive hand matrix. Assign actions, customize colors, and export your charts." />
-      <meta property="og:title" content="Charts" />
-      <meta property="og:description" content="Build custom preflop ranges with the interactive hand matrix." />
-      <meta property="og:url" content="https://trainer.grindsafe.app/charts" />
-    </Helmet>
-    <div className="flex flex-col lg:flex-row gap-3 lg:gap-5 h-full px-3 md:px-6 py-3 md:py-5">
+    <Seo page={pages.charts} />
+    <div className="h-full overflow-y-auto">
+    <div className="flex flex-col lg:flex-row gap-3 lg:gap-5 min-h-[calc(100dvh-4.25rem)] px-3 md:px-6 py-3 md:py-5">
 
       <aside className="hidden lg:flex w-80 flex-shrink-0 flex-col gap-4 overflow-y-auto border-r border-border pr-4">
         <div className="flex flex-col gap-2">
@@ -250,6 +247,8 @@ export default function Builder() {
           </Drawer>
         </div>
       </div>
+    </div>
+    <SeoArticle page={pages.charts} />
     </div>
     </>
   );
