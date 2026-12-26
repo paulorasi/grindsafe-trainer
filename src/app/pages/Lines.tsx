@@ -20,7 +20,7 @@ import {
   type OnConnect,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { Plus, FolderPlus, Trash2, Pencil, Dices, GitBranch, Layout, X, Check } from "lucide-react";
+import { Plus, FolderPlus, Trash2, Pencil, Dices, GitBranch, Layout, X, Check, Maximize2, Minimize2 } from "lucide-react";
 import { toast } from "sonner";
 import { useTrainerContext } from "../TrainerContext";
 import { FolderTree } from "../components/FolderTree";
@@ -95,8 +95,11 @@ export default function Lines() {
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
   const reactFlowRef = useRef<HTMLDivElement>(null);
+  const fullscreenButtonRef = useRef<HTMLButtonElement>(null);
+  const wasFullscreenRef = useRef(false);
 
   const selectedTree = lineTrees.find((t) => t.id === selectedTreeId) ?? null;
 
@@ -319,6 +322,37 @@ export default function Lines() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!isFullscreen) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"][data-state="open"]')) return;
+      event.preventDefault();
+      setIsFullscreen(false);
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    if (isFullscreen) {
+      wasFullscreenRef.current = true;
+    } else if (wasFullscreenRef.current) {
+      wasFullscreenRef.current = false;
+      fullscreenButtonRef.current?.focus();
+    }
+  }, [isFullscreen]);
+
   function newNodeTree() {
     const id = `line-${Date.now()}`;
     saveLineTree({ id, name: "New Line Tree", folderId: null, nodes: "[]", edges: "[]" });
@@ -412,9 +446,13 @@ export default function Lines() {
     <>
       <Seo page={pages.lines} />
 
-      <div className="h-full overflow-y-auto pt-[var(--nav-h)]">
-      <div className="px-4 pb-4 pt-4 md:px-8 md:pb-6 md:pt-6">
-      <div className="mx-auto flex h-[calc(100dvh-var(--nav-h)-2rem)] min-h-[500px] w-full max-w-5xl overflow-hidden rounded-xl border border-border bg-background md:h-[calc(100dvh-var(--nav-h)-3rem)]">
+      <div className={`h-full ${isFullscreen ? "overflow-hidden" : "overflow-y-auto pt-[var(--nav-h)]"}`}>
+      <div className={isFullscreen ? "" : "px-4 pb-4 pt-4 md:px-8 md:pb-6 md:pt-6"}>
+      <div className={`mx-auto flex overflow-hidden bg-background ${
+        isFullscreen
+          ? "fixed inset-0 z-[45] h-[100dvh] w-full rounded-none border-0"
+          : "h-[calc(100dvh-var(--nav-h)-2rem)] min-h-[500px] w-full max-w-5xl rounded-xl border border-border md:h-[calc(100dvh-var(--nav-h)-3rem)]"
+      }`}>
 
       {/* Mobile drawer trigger */}
       <Drawer open={sidebarOpen} onOpenChange={setSidebarOpen}>
@@ -459,7 +497,7 @@ export default function Lines() {
         </DrawerContent>
       </Drawer>
 
-      <aside className="hidden lg:flex flex-col w-56 xl:w-64 flex-shrink-0 border-r border-border bg-secondary/20 overflow-y-auto">
+      <aside className="hidden lg:flex flex-col w-52 xl:w-56 flex-shrink-0 border-r border-border bg-secondary/20 overflow-y-auto">
           <SidebarContent
             lineTrees={lineTrees}
             lineFolders={lineFolders}
@@ -489,7 +527,18 @@ export default function Lines() {
         </aside>
 
         {/* React Flow canvas */}
-        <main className="flex-1 min-w-0 h-full" ref={reactFlowRef}>
+        <main className="relative flex-1 min-w-0 h-full" ref={reactFlowRef}>
+          <button
+            ref={fullscreenButtonRef}
+            type="button"
+            onClick={() => setIsFullscreen((prev) => !prev)}
+            aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            aria-pressed={isFullscreen}
+            title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+            className="absolute right-3 top-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground shadow-sm backdrop-blur-sm transition-colors hover:border-muted-foreground hover:text-foreground"
+          >
+            {isFullscreen ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
+          </button>
           {selectedTree ? (
             <ReactFlow
               nodes={nodes}

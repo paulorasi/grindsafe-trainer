@@ -1646,12 +1646,20 @@ export default function Trainer() {
         )}
 
         {view === "line-drill-training" && selectedLineDrill && currentLineSession && (
-          <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 h-full">
-            <div className="flex-1 lg:flex-[7] flex flex-col items-center gap-4 lg:gap-6 min-w-0 h-full">
-              {currentNode ? (
-                <div className="flex-1 flex flex-col items-center justify-center gap-2 lg:gap-3 min-h-0 w-full max-w-4xl">
-                    <div className="w-full max-w-4xl">
+          <div className="flex flex-col gap-3 lg:gap-4">
+            <div className="flex h-[calc(100dvh-var(--nav-h)-7rem)] min-h-[420px] flex-col gap-3 md:h-[calc(100dvh-var(--nav-h)-6rem)] lg:h-[calc(100dvh-var(--nav-h)-3rem)] lg:gap-4">
+              <div className="flex shrink-0 items-center justify-end">
+                <button onClick={stopLineDrillTraining} className="flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors">
+                  <Square size={10} /> End Session
+                </button>
+              </div>
+
+              <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center">
+                {currentNode ? (
+                  <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2 lg:gap-3">
+                    <div className="flex min-h-0 w-full flex-1 items-center justify-center">
                       <PokerTable
+                        className="h-full w-full"
                         positions={["BU", "BB"]}
                         heroPosition={selectedLineDrill.heroPosition}
                         heroHand={heroHand}
@@ -1661,14 +1669,14 @@ export default function Trainer() {
                     </div>
 
                     {isVillainTurn ? (
-                      <div className="w-full max-w-lg text-center py-4">
+                      <div className="w-full max-w-lg shrink-0 text-center py-4">
                         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
                           <span className="inline-block w-2 h-2 rounded-full bg-muted-foreground/50 animate-pulse" />
                           Villain {villainAction?.label ?? "acting"}{villainAction?.betSize ? ` ${villainAction.betSize}` : ""}...
                         </div>
                       </div>
                     ) : heroActions.length > 0 ? (
-                      <div className="w-full max-w-lg">
+                      <div className="w-full max-w-lg shrink-0">
                         <p className="text-xs text-muted-foreground mb-2 text-center">Your action:</p>
                         <div className="grid grid-cols-2 gap-2">
                           {heroActions.map((child) => {
@@ -1702,26 +1710,27 @@ export default function Trainer() {
                       </div>
                     ) : null}
                   </div>
-              ) : (
-                <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4">
-                  <p className="text-base font-semibold text-foreground">
-                    All paths complete!
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    You've completed all available decision paths.
-                  </p>
-                  <button onClick={stopLineDrillTraining} className="px-6 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-colors">
-                    Finish Session
-                  </button>
-                </div>
-              )}
+                ) : (
+                  <div className="flex flex-1 flex-col items-center justify-center text-center space-y-4">
+                    <p className="text-base font-semibold text-foreground">
+                      All paths complete!
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      You've completed all available decision paths.
+                    </p>
+                    <button onClick={stopLineDrillTraining} className="px-6 py-2.5 rounded-full bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-colors">
+                      Finish Session
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="flex-1 lg:flex-[3] flex flex-col gap-2 min-w-0">
+            <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
               {currentLineSession?.pathStats && Object.keys(currentLineSession.pathStats).length > 0 && (
-                <div className="bg-card rounded-xl border border-border p-4 flex-1 flex flex-col min-h-0">
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2 flex-shrink-0">Path Accuracy</p>
-                  <div className="overflow-y-auto flex-1 min-h-0">
+                <div className="bg-card rounded-xl border border-border p-4 min-w-0">
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">Path Accuracy</p>
+                  <div className="overflow-x-auto">
                     <Table>
                       <TableHeader>
                         <TableRow>
@@ -1759,28 +1768,23 @@ export default function Trainer() {
                       </TableBody>
                     </Table>
                   </div>
-                  </div>
-                )}
+                </div>
+              )}
 
-              <div className="flex flex-col gap-2 flex-shrink-0">
-                {currentLineSession && currentLineSession.history.length > 0 && (
-                  <div className="flex flex-col gap-1.5 max-h-40 overflow-y-auto">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">History</span>
-                    <div className="flex flex-col gap-1">
-                      {currentLineSession.history.slice(0, 15).map((entry, i) => (
-                        <div key={i} className="flex items-center gap-1.5 text-xs py-0.5 px-1 rounded hover:bg-secondary">
-                          {entry.boardCards && renderMiniBoardCards(entry.boardCards)}
-                          <span className="font-mono text-muted-foreground flex-1 truncate">{entry.nodeLabel}</span>
-                          <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${entry.correct ? "bg-green-500" : "bg-red-500"}`} />
-                        </div>
-                      ))}
-                    </div>
+              {currentLineSession && currentLineSession.history.length > 0 && (
+                <div className="flex flex-col gap-1.5 min-w-0">
+                  <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">History</span>
+                  <div className="flex flex-col gap-1 max-h-40 overflow-y-auto pr-1">
+                    {currentLineSession.history.slice(0, 15).map((entry, i) => (
+                      <div key={i} className="flex items-center gap-1.5 text-xs py-0.5 px-1 rounded hover:bg-secondary">
+                        {entry.boardCards && renderMiniBoardCards(entry.boardCards)}
+                        <span className="font-mono text-muted-foreground flex-1 truncate">{entry.nodeLabel}</span>
+                        <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${entry.correct ? "bg-green-500" : "bg-red-500"}`} />
+                      </div>
+                    ))}
                   </div>
-                )}
-                <button onClick={stopLineDrillTraining} className="flex items-center justify-center gap-2 w-full py-2 rounded-full bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors">
-                  <Square size={10} /> End Session
-                </button>
-              </div>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -1869,20 +1873,21 @@ export default function Trainer() {
         )}
 
         {view === "preview" && selectedDrill && !viewingSession && (
-          <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 h-full">
-            <div className="flex-1 lg:flex-[7] flex flex-col gap-3 lg:gap-4 min-w-0">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-base lg:text-lg font-semibold text-foreground">{selectedDrill.name}</h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    {selectedRange ? `${selectedRange.name} · ` : ""}{selectedDrill.numPlayers}p · {selectedDrill.heroPosition}
-                  </p>
-                </div>
-                <button onClick={goToTraining} className="px-5 py-2 rounded-full bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-colors self-start sm:self-auto">
-                  Start Training
-                </button>
+          <div className="flex min-h-full flex-col gap-4 lg:gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base lg:text-lg font-semibold text-foreground">{selectedDrill.name}</h2>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {selectedRange ? `${selectedRange.name} · ` : ""}{selectedDrill.numPlayers}p · {selectedDrill.heroPosition}
+                </p>
               </div>
-              <div className="bg-card rounded-xl border border-border p-4 lg:p-6 flex items-center justify-center flex-1 min-h-[200px]">
+              <button onClick={goToTraining} className="px-5 py-2 rounded-full bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-colors self-start sm:self-auto">
+                Start Training
+              </button>
+            </div>
+
+            <div className="bg-card rounded-xl border border-border p-3 flex items-center justify-center lg:p-4">
+              <div className="w-full">
                 <PokerTable
                   positions={getPositions(selectedDrill.numPlayers)}
                   heroPosition={selectedDrill.heroPosition}
@@ -1892,14 +1897,14 @@ export default function Trainer() {
               </div>
             </div>
 
-            <div className="flex-1 lg:flex-[3] flex flex-col gap-3 lg:gap-4 min-w-0">
+            <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
               {(() => {
                 const drillSessions = sessions
                   .filter((s) => s.drillId === selectedDrill.id && s.endedAt !== null)
                   .sort((a, b) => a.startedAt - b.startedAt);
                 return (
                   <>
-                    <div className="bg-card rounded-xl border border-border p-3">
+                    <div className="bg-card rounded-xl border border-border p-3 min-w-0">
                       <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">Progress</h3>
                       {drillSessions.length > 1 ? (
                         <ResponsiveContainer width="100%" height={180}>
@@ -1926,12 +1931,12 @@ export default function Trainer() {
                       )}
                     </div>
 
-                    <div className="flex flex-col gap-1.5 flex-1 overflow-y-auto">
+                    <div className="flex flex-col gap-1.5 min-w-0">
                       <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Past Sessions</span>
                       {drillSessions.length === 0 && (
                         <p className="text-xs text-muted-foreground">No completed sessions yet.</p>
                       )}
-                      <div className="flex flex-col gap-1">
+                      <div className="flex flex-col gap-1 max-h-64 overflow-y-auto pr-1">
                         {[...drillSessions].reverse().map((s) => {
                           const pct = s.total > 0 ? ((s.correct / s.total) * 100).toFixed(1) : "0.0";
                           return (
@@ -1998,84 +2003,86 @@ export default function Trainer() {
               </div>
             </div>
           ) : (
-            <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 h-full">
-              <div className="flex-1 lg:flex-[7] flex flex-col items-center justify-center gap-4 lg:gap-6 min-w-0 relative">
-                {selectedRange && (
-                  <div className="absolute -top-1 -left-1 z-10 flex flex-col items-start gap-1">
-                    <button onClick={() => setRevealGrid((v) => !v)} className="text-[10px] text-muted-foreground hover:text-foreground transition-colors bg-card/80 px-1.5 py-0.5 rounded">
-                      {revealGrid ? "▼ Range map" : "▶ Range map"}
-                    </button>
-                    {revealGrid && (
-                      <div className="bg-card/95 backdrop-blur-sm rounded-lg border border-border p-1.5 shadow-lg w-48">
-                        <RangeGrid compact grid={selectedRange.grid} actions={selectedRange.actions} selectedAction="" onPaint={() => {}} readOnly highlightHand={currentHand} />
-                      </div>
-                    )}
+            <div className="flex flex-col gap-3 lg:gap-4">
+              <div className="flex h-[calc(100dvh-var(--nav-h)-7rem)] min-h-[420px] flex-col gap-3 md:h-[calc(100dvh-var(--nav-h)-6rem)] lg:h-[calc(100dvh-var(--nav-h)-3rem)] lg:gap-4">
+                <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-2.5">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Session Accuracy</span>
+                    <span className="text-2xl lg:text-3xl font-bold" style={{
+                      fontFamily: "'JetBrains Mono', monospace",
+                      color: accuracy ? (parseFloat(accuracy) >= 80 ? "#22c55e" : parseFloat(accuracy) >= 60 ? "#fbbf24" : "#ef4444") : "var(--muted-foreground)",
+                    }}>
+                      {accuracy ?? "0.0"}%
+                    </span>
+                    <span className="text-xs text-muted-foreground">{stats.correct}/{stats.total} correct</span>
                   </div>
-                )}
-                {currentHand && currentCombo && (
-                  <>
-                    <div className="w-full max-w-4xl">
-                      <PokerTable
-                        positions={getPositions(selectedDrill.numPlayers)}
-                        heroPosition={selectedDrill.heroPosition}
-                        heroHand={currentCombo}
-                        foldedPositions={selectedDrill.foldedPositions}
-                        betSizes={selectedDrill.betSizes}
-                        flippingOut={flippingOut}
-                      />
-                    </div>
-                    <div className="flex justify-center w-full px-2">
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 max-w-lg w-full">
-                        {rangeActions.map((a) => (
-                          <button key={a.id} onClick={() => answer(a.id)} disabled={userAnswer !== null}
-                            style={getActionStyle(a)}
-                            className="py-2.5 sm:py-3 rounded-full border font-semibold text-xs sm:text-sm hover:brightness-125 transition-all active:scale-95 truncate px-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:brightness-75">
-                            {a.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <div className="flex-1 lg:flex-[3] flex flex-col gap-3 lg:gap-4 min-w-0">
-                <div className="bg-card rounded-xl border border-border p-4 text-center">
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">Session Accuracy</p>
-                  <p className="text-2xl lg:text-3xl font-bold" style={{
-                    fontFamily: "'JetBrains Mono', monospace",
-                    color: accuracy ? (parseFloat(accuracy) >= 80 ? "#22c55e" : parseFloat(accuracy) >= 60 ? "#fbbf24" : "#ef4444") : "var(--muted-foreground)",
-                  }}>
-                    {accuracy ?? "0.0"}%
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-1">{stats.correct}/{stats.total} correct</p>
+                  <button onClick={stopTraining} className="flex items-center justify-center gap-2 px-5 py-2 rounded-full bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors">
+                    <Square size={10} /> End Session
+                  </button>
                 </div>
 
+                <div className="relative flex min-h-0 flex-1 flex-col items-center">
+                  {selectedRange && (
+                    <div className="absolute top-0 left-0 z-10 flex flex-col items-start gap-1">
+                      <button onClick={() => setRevealGrid((v) => !v)} className="text-[10px] text-muted-foreground hover:text-foreground transition-colors bg-card/80 px-1.5 py-0.5 rounded">
+                        {revealGrid ? "▼ Range map" : "▶ Range map"}
+                      </button>
+                      {revealGrid && (
+                        <div className="bg-card/95 backdrop-blur-sm rounded-lg border border-border p-1.5 shadow-lg w-48">
+                          <RangeGrid compact grid={selectedRange.grid} actions={selectedRange.actions} selectedAction="" onPaint={() => {}} readOnly highlightHand={currentHand} />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {currentHand && currentCombo && (
+                    <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-3 lg:gap-4">
+                      <div className="flex min-h-0 w-full flex-1 items-center justify-center">
+                        <PokerTable
+                          className="h-full w-full"
+                          positions={getPositions(selectedDrill.numPlayers)}
+                          heroPosition={selectedDrill.heroPosition}
+                          heroHand={currentCombo}
+                          foldedPositions={selectedDrill.foldedPositions}
+                          betSizes={selectedDrill.betSizes}
+                          flippingOut={flippingOut}
+                        />
+                      </div>
+                      <div className="flex shrink-0 justify-center w-full px-2">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 max-w-lg w-full">
+                          {rangeActions.map((a) => (
+                            <button key={a.id} onClick={() => answer(a.id)} disabled={userAnswer !== null}
+                              style={getActionStyle(a)}
+                              className="py-2.5 sm:py-3 rounded-full border font-semibold text-xs sm:text-sm hover:brightness-125 transition-all active:scale-95 truncate px-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:brightness-75">
+                              {a.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
                 {currentSession && (
-                  <div className="bg-card rounded-xl border border-border p-3 flex-1 overflow-y-auto min-h-0">
+                  <div className="bg-card rounded-xl border border-border p-3 min-w-0">
                     <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">Per-Combo Accuracy</p>
                     <SessionGrid comboStats={currentSession.comboStats} />
                   </div>
                 )}
-
-                <div className="flex flex-col gap-2">
-                  {currentSession && currentSession.history.length > 0 && (
-                    <div className="flex flex-col gap-1.5 max-h-32 overflow-y-auto">
-                      <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">History</span>
-                      <div className="flex flex-col gap-1">
-                        {currentSession.history.slice(0, 10).map((entry, i) => (
-                          <div key={i} className="flex items-center justify-between">
-                            {renderMiniHandCards(entry.combo ?? entry.hand)}
-                            <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${entry.correct ? "bg-green-500" : "bg-red-500"}`} />
-                          </div>
-                        ))}
-                      </div>
+                {currentSession && currentSession.history.length > 0 && (
+                  <div className="flex flex-col gap-1.5 min-w-0">
+                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">History</span>
+                    <div className="flex flex-col gap-1 max-h-64 overflow-y-auto pr-1">
+                      {currentSession.history.slice(0, 10).map((entry, i) => (
+                        <div key={i} className="flex items-center justify-between">
+                          {renderMiniHandCards(entry.combo ?? entry.hand)}
+                          <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${entry.correct ? "bg-green-500" : "bg-red-500"}`} />
+                        </div>
+                      ))}
                     </div>
-                  )}
-                  <button onClick={stopTraining} className="flex items-center justify-center gap-2 w-full py-2 rounded-full bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors">
-                    <Square size={10} /> End Session
-                  </button>
-                </div>
+                  </div>
+                )}
               </div>
             </div>
           )

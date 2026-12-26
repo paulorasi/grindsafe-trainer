@@ -11,9 +11,10 @@ interface PokerTableProps {
   betSizes?: Record<string, string>;
   flippingOut?: boolean;
   boardCards?: string;
+  className?: string;
 }
 
-export function PokerTable({ positions, heroPosition, onSelectHero, compact = false, heroHand, foldedPositions = [], betSizes = {}, flippingOut = false, boardCards }: PokerTableProps) {
+export function PokerTable({ positions, heroPosition, onSelectHero, compact = false, heroHand, foldedPositions = [], betSizes = {}, flippingOut = false, boardCards, className }: PokerTableProps) {
   const N = positions.length;
   const heroIdx = positions.indexOf(heroPosition);
   const interactive = !!onSelectHero;
@@ -93,7 +94,8 @@ export function PokerTable({ positions, heroPosition, onSelectHero, compact = fa
   return (
     <svg
       viewBox="0 0 460 380"
-      className="w-full"
+      preserveAspectRatio="xMidYMid meet"
+      className={`w-full ${className ?? ""}`}
       style={{ maxWidth: compact ? 160 : "none" }}
     >
       <defs>
